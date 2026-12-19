@@ -1,0 +1,23 @@
+﻿=== VERIFICACION LEAN 4.36.0 + MATHLIB (SERIE, LEAN_NUM_THREADS=1, -j 1) ===
+FECHA_LOCAL_HONDA: 2026-12-19 17:28:07
+ARCHIVO_1: Teorema981BloqueF114.lean
+'CuadradosMagicos3x3.Nivel3.Seccion8_55.CierreAislado6M.f1_14' does not depend on any axioms
+EXIT_CODE_1: 0
+
+ARCHIVO_2: Teorema981BloqueF114Verificado.lean
+'CuadradosMagicos3x3.Teorema981.f1_14' does not depend on any axioms
+'CuadradosMagicos3x3.Teorema981.formula_cerrada_y_simetria_f1_14' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Teorema981.pasaQR6M_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuadradosMagicos3x3.Teorema981.allRange_sound' depends on axioms: [propext, Quot.sound]
+'CuadradosMagicos3x3.Teorema981.reduccion_mod289_raices_61_228' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Teorema981.cierre_diofantino_bloque_f1_14' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Teorema981.teorema_981_maestro' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE_2: 0
+
+LEAN_ACTIVOS: 0

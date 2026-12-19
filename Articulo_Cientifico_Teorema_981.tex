@@ -1,0 +1,155 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\title{Teorema \#981 de MILO: Cierre Diof\'antico del Bloque 14 de la F\'ormula 1 en la Franja Aislada 6M\\[0.35em]
+\large Teorema \#981 del \'Indice Maestro de MILO (\texttt{f1\_14})}
+\author{Guillermo Antonio Rojas Avil\'es\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}}
+\date{19 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Dentro del programa de investigaci\'on MILO sobre el problema del cuadrado m\'agico $3\times 3$ de nueve cuadrados perfectos estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$, ocho sumas m\'agicas iguales y primitividad), presentamos el desarrollo algebraico, el puente diof\'antico completo y la verificaci\'on formal en Lean 4.36.0 + Mathlib del Teorema \#981 del \'Indice Maestro (\path{f1_14}), perteneciente a la Secci\'on 8.55 del Nivel 3 (\path{FORMAL_N3/CierreAislado6M_8_55.lean}, l\'inea 218). El teorema certifica la ausencia total de soluciones enteras coprimas en el bloque $140 \le j \le 149$ de la F\'ormula 1 param\'etrica $g(j) = (83\,521 + (2j + 1)^2)/2$ para el punto aislado $k_1 = t = m_0 = 1$ ($F = 289$) en toda la franja $1 \le N_* \le 6\,034\,536$. Demostramos la identidad cerrada $g(j) = 2j^2 + 2j + 41\,761$, su simetr\'ia exacta m\'odulo $289$ centrada en $j = 144$ ($g(144 + d) = 289^2 + 2\cdot 289\,d + 2d^2$, con $17 \mid g(144)$), la sonidez de la criba cuadr\'atica de $15$ m\'odulos, la reducci\'on exacta $K_1 \equiv 61g \text{ o } 228g \pmod{289}$ y la eliminaci\'on completa de los $1\,742$ pares v\'alidos del bloque. El extracto puro \path{f1_14} compila con \texttt{0} axiomas y el Teorema Maestro compila en serie con \texttt{0 sorry}, sin \texttt{native\_decide} y \'unicamente axiomas est\'andar.
+\end{abstract}
+
+\noindent\textbf{Palabras clave:} cuadrado m\'agico $3\times 3$ de cuadrados, Nivel 3 ($N_3$), Secci\'on 8.55, punto aislado $F = 289$, residuos cuadr\'aticos, simetr\'ia m\'odulo $289$, verificaci\'on formal, Lean 4.36.0, MILO.
+
+\section{Introducci\'on y alcance del resultado}
+
+El proyecto MILO estudia el problema del cuadrado m\'agico $3\times 3$ de nueve cuadrados perfectos estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$), distintos dos a dos, primitivos y con las ocho sumas m\'agicas iguales a $3E$. En la jerarqu\'ia interna de MILO seg\'un el n\'umero de factores primos impares distintos $\omega(E)$ del centro $E$, los niveles $N_1$ ($\omega(E) = 1$) y $N_2$ ($\omega(E) = 2$) est\'an cerrados, mientras que la Secci\'on 8.55 del Nivel 3 ($N_3$, $\omega(E) = 3$) cierra la totalidad de la franja $1 \le N_* \le 6\,034\,536$ del punto aislado $k_1 = t = m_0 = 1$ ($F = m_G = 289$, sector $17 \mid m_G$, $\neg\mathrm{IsSquare}(N_* \bmod 17)$), elevando el umbral del sector hasta $N_* \ge 6\,034\,553$.
+
+En dicha franja, toda soluci\'on entera del sistema acoplado
+\begin{equation}\label{eq:sis_981}
+  K_1^2 + L_1^2 = 289\,N_*, \qquad 9K_1^2 + L_1^2 = g^2,
+\end{equation}
+con $1 \le N_* \le 6\,034\,536$, $\mathrm{gcd}(|g|, N_*) = 1$, $17 \nmid g$ y $g$ sujeto a la parametrizaci\'on pitag\'orica de la Secci\'on 8.55, queda clasificada en dos f\'ormulas param\'etricas: la F\'ormula 1 ($0 \le j < 204$) y la F\'ormula 2 ($1 \le j \le 102$). La F\'ormula 1 se particiona en $20$ bloques verificados independientemente (\texttt{f1\_01} a \texttt{f1\_20}); el \textbf{Teorema \#981} (\path{f1_14}) corresponde exactamente al bloque $14$ ($140 \le j < 150$).
+
+\paragraph{Enunciado formal del Teorema \#981 y extensi\'on diof\'antica.}
+El extracto puro \path{f1_14} establece la identidad booleana certificada en el n\'ucleo de Lean 4:
+\[
+  \mathrm{f1Libre}(140, 10) = \mathrm{true}.
+\]
+Mediante cuatro motores estructurales formalizados en el m\'odulo verificado del paquete (archivo \path{Teorema981BloqueF114Verificado.lean}), traducimos \path{f1_14} en el cierre diof\'antico incondicional siguiente: para todo $j \in \mathbb{N}$ con $140 \le j < 150$ y cualesquiera $N_*, g, K_1, L_1 \in \mathbb{Z}$ tales que $1 \le N_* \le 6\,034\,536$, $\mathrm{pasaFiltrosN854}(N_*) = \mathrm{true}$, $\mathrm{Nat.Coprime}(|g|, N_*)$, $17 \nmid g$,
+\begin{align*}
+  |g| &= \frac{83\,521 + (2j + 1)^2}{2},\\
+  K_1^2 + L_1^2 &= 289\,N_*, \qquad 9K_1^2 + L_1^2 = g^2,
+\end{align*}
+se produce una contradicci\'on (\texttt{False}).
+
+\paragraph{Delimitaci\'on honesta del alcance.}
+Este resultado cierra incondicionalmente el bloque $140 \le j \le 149$ de la F\'ormula 1 dentro de la franja $1 \le N_* \le 6\,034\,536$ del punto aislado de la Secci\'on 8.55. No cierra por s\'i solo los restantes bloques de la Secci\'on 8.55, ni el cierre global de $N_3$ (en particular $N_* \ge 6\,034\,553$ y las configuraciones abiertas de $c = 1$ y $c = 2$), ni el problema general $9/9$ estrictamente positivo para centros con $\omega(E) \ge 4$.
+
+\section{F\'ormula cerrada, acotaci\'on y simetr\'ia m\'odulo $289$}
+
+El primer motor (\path{formula_cerrada_y_simetria_f1_14}) analiza la estructura algebraica de la F\'ormula 1 en el intervalo $140 \le j < 150$.
+
+\paragraph{Proposici\'on 1 (Motor 1 — Identidad cerrada y simetr\'ia en $j = 144$).}
+Para todo $j \in \mathbb{N}$ se cumplen:
+\begin{enumerate}
+  \item $g(j) = \dfrac{83\,521 + (2j + 1)^2}{2} = 2j^2 + 2j + 41\,761$, que es impar para todo $j$.
+  \item Si $140 \le j < 150$, entonces $81\,241 \le g(j) \le 86\,461 < 125\,282$, de modo que toda soluci\'on de $9K_1^2 + L_1^2 = g^2$ satisface $|K_1| \le 28\,820 < 289 \cdot 100 < 289 \cdot 150$.
+  \item Para todo $d \in \mathbb{Z}$,
+  \begin{equation}\label{eq:sim289}
+    2(144 + d)^2 + 2(144 + d) + 41\,761 = 289^2 + 2\cdot 289\,d + 2d^2.
+  \end{equation}
+  En particular, $g(144) = 83\,521 = 17^4 = 289^2$ es divisible por $17$, y para todo $d \in \mathbb{Z}$ se tiene $g(144 - d) \equiv g(144 + d) \equiv 2d^2 \pmod{289}$.
+\end{enumerate}
+
+Esta simetr\'ia explica un fen\'omeno aritm\'etico notable del bloque $14$: los pares sim\'etricos $(143, 145)$, $(142, 146)$, $(141, 147)$ y $(140, 148)$ comparten exactamente las mismas clases de congruencia $r_{61} = (61 g) \bmod 289$ y $r_{228} = (228 g) \bmod 289$, mientras que el centro geom\'etrico del bloque ($j = 144$) cae exactamente en el m\'ultiplo $17^4$ y queda descartado de inmediato por la condici\'on $17 \nmid g$.
+
+\section{Reducci\'on m\'odulo $289$ y sonidez de la criba cuadr\'atica}
+
+Restando las dos ecuaciones de \eqref{eq:sis_981} se obtiene $g^2 - 8K_1^2 = 289\,N_*$, luego $289 \mid (g^2 - 8K_1^2)$. El tercer motor (\path{reduccion_mod289_raices_61_228}) usa la identidad exacta $8 \cdot 61^2 = 103 \cdot 289 + 1$ y la coprimalidad $\mathrm{gcd}(289, 8) = 1$ para deducir
+\[
+  289 \mid (|K_1| - 61|g|)(|K_1| + 61|g|).
+\]
+Como $17$ es primo y $17 \nmid g$, ambos factores no pueden ser simult\'aneamente m\'ultiplos de $17$ (su diferencia es $122|g|$ y $\mathrm{gcd}(17, 122) = 1$). Por lo tanto, la potencia completa $17^2 = 289$ divide exactamente a uno de los dos factores, lo que fuerza
+\[
+  |K_1| \equiv 61|g| \pmod{289} \qquad \text{o} \qquad |K_1| \equiv 228|g| \pmod{289}.
+\]
+En consecuencia, $|K_1| = r_0 + 289 q$ con $r_0 \in \{(61|g|) \bmod 289,\; (228|g|) \bmod 289\}$ y $0 \le q < 150$.
+
+Por otra parte, de $9K_1^2 + L_1^2 = g^2$ se desprende $L_1^2 = g^2 - 9K_1^2$. El segundo motor (\path{pasaQR6M_sq} y \path{allRange_sound}) demuestra formalmente que todo cuadrado perfecto $L^2$ pasa el predicado booleano \path{pasaQR6M}, el cual verifica pertenencia a los residuos cuadr\'aticos simult\'aneamente m\'odulo los $15$ m\'odulos
+\[
+  \{16, 9, 5, 7, 11, 13, 19, 23, 29, 31, 37, 41, 43, 47, 53\}.
+\]
+
+\section{Auditor\'ia exacta en SymPy de los 10 \'indices del bloque $14$}
+
+El script independiente \path{PRUEBAS/verificar_teorema_981_sympy.py} audit\'o en aritm\'etica exacta los $10$ valores $j \in \{140, \dots, 149\}$ y verific\'o que la criba cuadr\'atica \path{pasaQR6M} elimina el $100\%$ de los $1\,742$ pares v\'alidos sin que ninguno alcance siquiera los filtros de $N_*$ ni de coprimalidad:
+
+\begin{center}
+{\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|r|r|r|r|r|r|r|l|}
+\hline
+$j$ & $g(j)$ & $g \bmod 17$ & $r_{61}$ & $r_{228}$ & $9K^2 \le g^2$ & Pasa QR & Estado \\
+\hline
+140 & 81241 & 15 & 218 & 71 & 187 & 0 & Cerrado \\
+141 & 81805 & 1 & 231 & 58 & 189 & 0 & Cerrado \\
+142 & 82373 & 8 & 199 & 90 & 190 & 0 & Cerrado \\
+143 & 82945 & 2 & 122 & 167 & 192 & 0 & Cerrado \\
+144 & 83521 & 0 & --- & --- & 0 & 0 & $17 \mid g$ \\
+145 & 84101 & 2 & 122 & 167 & 194 & 0 & Cerrado \\
+146 & 84685 & 8 & 199 & 90 & 195 & 0 & Cerrado \\
+147 & 85273 & 1 & 231 & 58 & 197 & 0 & Cerrado \\
+148 & 85865 & 15 & 218 & 71 & 198 & 0 & Cerrado \\
+149 & 86461 & 16 & 160 & 129 & 200 & 0 & Cerrado \\
+\hline
+\end{tabular}
+}
+\end{center}
+
+En total se auditaron $2\,700$ pares $(c, q)$ ($9$ \'indices activos $\times 2$ ra\'ices $\times 150$ cocientes): $958$ fueron descartados por $9K_1^2 > g^2$, $1\,742$ fueron descartados por \path{pasaQR6M} y $0$ sobrevivieron (\texttt{TEOREMA\_981\_SYMPY\_OK}).
+
+\section{Verificaci\'on formal en Lean 4.36.0 + Mathlib}
+
+La compilaci\'on en serie (\texttt{LEAN\_NUM\_THREADS=1}, \texttt{lake env lean -j 1}) sobre \path{Teorema981BloqueF114.lean} y \path{Teorema981BloqueF114Verificado.lean} finaliz\'o con \texttt{EXIT\_CODE\_1 = 0}, \texttt{EXIT\_CODE\_2 = 0}, cero errores, cero advertencias, \texttt{0 sorry}, \texttt{0 sorryAx}, sin \texttt{native\_decide} y \texttt{LEAN\_ACTIVOS: 0}.
+
+\begin{center}
+{\small
+\begin{tabular}{|p{4.0cm}|p{3.6cm}|p{3.1cm}|}
+\hline
+\textbf{Declaraci\'on Lean 4} & \textbf{Contenido matem\'atico} & \textbf{Axiomas} \\
+\hline
+\path{f1_14} & Extracto puro del Teorema \#981 ($140 \le j < 150$) & \texttt{0} axiomas \\
+\hline
+\path{formula_cerrada_y_simetria_f1_14} & Motor 1: f\'ormula cerrada, cota y simetr\'ia $\bmod\, 289$ & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\hline
+\path{pasaQR6M_sq} & Motor 2a: sonidez de la criba cuadr\'atica de 15 m\'odulos & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\hline
+\path{allRange_sound} & Motor 2b: sonidez del cuantificador \path{allRange} & \path{propext}, \path{Quot.sound} \\
+\hline
+\path{reduccion_mod289_raices_61_228} & Motor 3: reducci\'on exacta $K_1 \equiv 61g, 228g \pmod{289}$ & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\hline
+\path{cierre_diofantino_bloque_f1_14} & Motor 4: puente diof\'antico completo del bloque 14 & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\hline
+\path{teorema_981_maestro} & Integraci\'on completa del Teorema \#981 y sus motores & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\hline
+\end{tabular}
+}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{milo_855}
+G. A. Rojas Avil\'es, \emph{Cierre formal certificado del punto aislado en la Secci\'on 8.55 (\texttt{f1\_14})}, m\'odulo interno \path{FORMAL_N3/CierreAislado6M_8_55.lean}, l\'inea 218, Proyecto MILO, Honda, Tolima, Colombia.
+
+\bibitem{milo_hallazgo_855}
+G. A. Rojas Avil\'es, \emph{Secci\'on 8.55: certificaci\'on formal del cierre aislado hasta $N_* \le 6\,034\,552$}, registro interno \path{HALLAZGOS/2026-12-01_seccion_8_55_cierre_aislado_6M_certificado_lean.md}, Proyecto MILO.
+
+\bibitem{milo_demo981}
+G. A. Rojas Avil\'es, \emph{Demostraci\'on Completa del Teorema \#981 de MILO: Cierre Diof\'antico del Bloque 14 de la F\'ormula 1}, documento adjunto \path{Demostracion_Completa_Teorema_981.pdf}, Proyecto MILO, 19 de diciembre de 2026.
+
+\bibitem{milo_sympy981}
+G. A. Rojas Avil\'es, \emph{Verificaci\'on simb\'olica y aritm\'etica exacta del Teorema \#981}, script interno \path{PRUEBAS/verificar_teorema_981_sympy.py}, Proyecto MILO, 19 de diciembre de 2026.
+\end{thebibliography}
+
+\end{document}

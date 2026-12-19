@@ -1,0 +1,63 @@
+========================================================================
+ACTA DE VERIFICACION FORMAL EN LEAN 4.36.0 + MATHLIB
+Teorema #981 de MILO — f1_14 (Bloque 14 de Formula 1, Seccion 8.55)
+========================================================================
+
+Autor: Guillermo Antonio Rojas Aviles (MILO, Honda, Tolima, Colombia)
+Fecha local (Honda, Tolima): 2026-12-19 17:28:07
+Indice Maestro de MILO: #981 (Seccion 8.55)
+Fuente original: FORMAL_N3/CierreAislado6M_8_55.lean (linea 218)
+Paquete Lake: Teorema981BloqueF114
+Toolchain: leanprover/lean4:v4.36.0
+Mathlib rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+
+1. PARAMETROS DE COMPILACION SERIAL
+-----------------------------------
+- LEAN_NUM_THREADS = 1
+- Bandera de compilacion: lake env lean -j 1
+- Procesos lean remanentes al finalizar: LEAN_ACTIVOS: 0
+- Archivo 1 (extracto puro): Teorema981BloqueF114.lean -> EXIT_CODE_1 = 0
+- Archivo 2 (verificado con motores): Teorema981BloqueF114Verificado.lean -> EXIT_CODE_2 = 0
+- Errores: 0
+- Advertencias: 0
+- Ocurrencias de sorry: 0
+- Ocurrencias de sorryAx: 0
+- Ocurrencias de native_decide: 0
+
+2. AUDITORIA DE AXIOMAS (#print axioms)
+---------------------------------------
+Archivo 1 (Teorema981BloqueF114.lean):
+- CuadradosMagicos3x3.Nivel3.Seccion8_55.CierreAislado6M.f1_14
+  axioms: 0 (does not depend on any axioms)
+
+Archivo 2 (Teorema981BloqueF114Verificado.lean):
+- CuadradosMagicos3x3.Teorema981.f1_14
+  axioms: 0 (does not depend on any axioms)
+- CuadradosMagicos3x3.Teorema981.formula_cerrada_y_simetria_f1_14
+  axioms: [propext, Classical.choice, Quot.sound]
+- CuadradosMagicos3x3.Teorema981.pasaQR6M_sq
+  axioms: [propext, Classical.choice, Quot.sound]
+- CuadradosMagicos3x3.Teorema981.allRange_sound
+  axioms: [propext, Quot.sound]
+- CuadradosMagicos3x3.Teorema981.reduccion_mod289_raices_61_228
+  axioms: [propext, Classical.choice, Quot.sound]
+- CuadradosMagicos3x3.Teorema981.cierre_diofantino_bloque_f1_14
+  axioms: [propext, Classical.choice, Quot.sound]
+- CuadradosMagicos3x3.Teorema981.teorema_981_maestro
+  axioms: [propext, Classical.choice, Quot.sound]
+
+3. VERIFICACION ARITMETICA INDEPENDIENTE EN SYMPY
+-------------------------------------------------
+- Script: PRUEBAS/verificar_teorema_981_sympy.py
+- Identidad cerrada g(j) = 2*j^2 + 2*j + 41761 y simetria mod 289: OK
+- Bloque 140 <= j <= 149: 10 indices (j=144 excluido por 17 | 83521),
+  2700 pares (c, q) revisados, 958 con 9*K^2 > g^2, 1742 eliminados al
+  100% por pasaQR6M, 0 supervivientes: OK
+- Estado final: TEOREMA_981_SYMPY_OK
+
+4. DELIMITACION HONESTA DEL ALCANCE
+-----------------------------------
+Certifica incondicionalmente el cierre diofantino del bloque 140 <= j < 150
+de la Formula 1 en la franja 1 <= N_* <= 6034536 del punto aislado de la
+Seccion 8.55. No cierra globalmente N3 ni resuelve 9/9 para omega(E) >= 4.
+========================================================================

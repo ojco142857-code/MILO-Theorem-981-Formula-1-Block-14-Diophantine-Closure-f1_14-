@@ -1,0 +1,206 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\title{Demostraci\'on Completa del Teorema \#981 de MILO:\\
+Cierre Diof\'antico del Bloque 14 de la F\'ormula 1 ($140 \le j \le 149$) en la Secci\'on 8.55\\[0.35em]
+\large Teorema \#981 del \'Indice Maestro de MILO (\texttt{f1\_14})}
+\author{Guillermo Antonio Rojas Avil\'es\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}}
+\date{19 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\section{Introducci\'on y alcance del resultado}
+
+Este documento expone la demostraci\'on paso a paso, detallada y autocontenida del \textbf{Teorema \#981 del \'Indice Maestro de MILO} (\path{f1_14}), perteneciente a la Secci\'on 8.55 del Nivel 3 (\path{FORMAL_N3/CierreAislado6M_8_55.lean}, l\'inea 218), dentro de la investigaci\'on sobre el cuadrado m\'agico $3\times 3$ de nueve cuadrados perfectos estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$, ocho sumas m\'agicas iguales a $3E$, entradas distintas y primitividad).
+
+\paragraph{Enunciado completo del Teorema \#981 y de su cierre diof\'antico.}
+Sea \path{f1Libre} el predicado booleano que eval\'ua \path{gLibre6M} sobre los valores de la F\'ormula 1
+\[
+  g(j) = \frac{83\,521 + (2j + 1)^2}{2}
+\]
+en un intervalo $[a, a + n)$. El Teorema \#981 establece:
+\begin{enumerate}
+  \item \textbf{Certificado booleano puro (\path{f1_14}):} $\mathrm{f1Libre}(140, 10) = \mathrm{true}$.
+  \item \textbf{Cierre diof\'antico del bloque $140 \le j < 150$ (\path{cierre_diofantino_bloque_f1_14}):} no existen $j \in \mathbb{N}$ con $140 \le j < 150$ ni enteros $N_*, g, K_1, L_1 \in \mathbb{Z}$ que satisfagan simult\'aneamente:
+  \begin{align*}
+    &1 \le N_* \le 6\,034\,536, \qquad \mathrm{pasaFiltrosN854}(N_*) = \mathrm{true},\\
+    &\mathrm{Nat.Coprime}(|g|, N_*), \qquad 17 \nmid g, \qquad |g| = \frac{83\,521 + (2j + 1)^2}{2},\\
+    &K_1^2 + L_1^2 = 289\,N_*, \qquad 9K_1^2 + L_1^2 = g^2.
+  \end{align*}
+\end{enumerate}
+
+\paragraph{Motores estructurales demostrados.}
+\begin{itemize}
+  \item \textbf{Motor 1} (\path{formula_cerrada_y_simetria_f1_14}): f\'ormula cerrada $2j^2 + 2j + 41\,761$, paridad impar, cotas $[81\,241, 86\,461]$ y simetr\'ia exacta m\'odulo $289$ alrededor de $j = 144$.
+  \item \textbf{Motor 2} (\path{pasaQR6M_sq} y \path{allRange_sound}): sonidez de la criba de residuos cuadr\'aticos sobre $15$ m\'odulos y del cuantificador booleano \path{allRange}.
+  \item \textbf{Motor 3} (\path{reduccion_mod289_raices_61_228}): reducci\'on exacta $K_1 \equiv 61g \text{ o } 228g \pmod{289}$ cuando $17 \nmid g$ y $289 \mid (g^2 - 8K_1^2)$.
+  \item \textbf{Motor 4} (\path{cierre_diofantino_bloque_f1_14}): puente diof\'antico completo desde \path{f1_14} hasta la contradicci\'on \texttt{False}.
+\end{itemize}
+
+\paragraph{Delimitaci\'on honesta del alcance.}
+Esta demostraci\'on certifica incondicionalmente el cierre del bloque $140 \le j \le 149$ de la F\'ormula 1 en la franja $1 \le N_* \le 6\,034\,536$ del punto aislado $F = 289$ de la Secci\'on 8.55. No implica por s\'i sola el cierre global de $N_3$ ni resuelve el problema $9/9$ estrictamente positivo para $\omega(E) \ge 4$.
+
+\section{Paso 1: F\'ormula cerrada, cotas y simetr\'ia m\'odulo $289$ (Motor 1)}
+
+Para cualquier entero natural $j \in \mathbb{N}$ desarrollamos el numerador de la F\'ormula 1:
+\begin{align*}
+  83\,521 + (2j + 1)^2 &= 83\,521 + 4j^2 + 4j + 1\\
+  &= 4j^2 + 4j + 83\,522 = 2(2j^2 + 2j + 41\,761).
+\end{align*}
+Al dividir exactamente por $2$ en $\mathbb{N}$ resulta la f\'ormula cerrada
+\begin{equation}\label{eq:g_cerrada}
+  g(j) = \frac{83\,521 + (2j + 1)^2}{2} = 2j^2 + 2j + 41\,761.
+\end{equation}
+
+\paragraph{Paridad impar.}
+Reescribiendo \eqref{eq:g_cerrada} como $g(j) = 2(j^2 + j + 20\,880) + 1$, se deduce inmediatamente $g(j) \equiv 1 \pmod 2$ para todo $j \in \mathbb{N}$.
+
+\paragraph{Acotaci\'on en el bloque $140 \le j < 150$.}
+Dado que $g(j) = 2j^2 + 2j + 41\,761$ es estrictamente creciente en $j \ge 0$, para $140 \le j \le 149$ se obtiene:
+\begin{align*}
+  g(140) &= 2(140)^2 + 2(140) + 41\,761 = 39\,200 + 280 + 41\,761 = 81\,241,\\
+  g(149) &= 2(149)^2 + 2(149) + 41\,761 = 44\,402 + 298 + 41\,761 = 86\,461.
+\end{align*}
+Por tanto $81\,241 \le g(j) \le 86\,461 < 125\,282$.
+
+\paragraph{Simetr\'ia exacta m\'odulo $289$ centrada en $j = 144$.}
+Sustituyendo $j = 144 + d$ ($d \in \mathbb{Z}$) en \eqref{eq:g_cerrada}:
+\begin{align*}
+  &2(144 + d)^2 + 2(144 + d) + 41\,761\\
+  &\quad= 2(20\,736 + 288d + d^2) + 288 + 2d + 41\,761\\
+  &\quad= (41\,472 + 288 + 41\,761) + (576 + 2)d + 2d^2\\
+  &\quad= 83\,521 + 578d + 2d^2 = 289^2 + 2\cdot 289\,d + 2d^2.
+\end{align*}
+Para $d = 0$ ($j = 144$) se tiene $g(144) = 83\,521 = 17 \cdot 4\,913 = 17^4$, de modo que $17 \mid g(144)$. Adem\'as, reduciendo m\'odulo $289$ resulta $g(144 + d) \equiv 2d^2 \equiv g(144 - d) \pmod{289}$.
+
+\section{Paso 2: Sonidez de la criba cuadr\'atica y de \texttt{allRange} (Motor 2)}
+
+\paragraph{Paso 2.1 (Sonidez modular de \texttt{pasaQR6M}).}
+Para cada m\'odulo $m \in \{16, 9, 5, 7, 11, 13, 19, 23, 29, 31, 37, 41, 43, 47, 53\}$, el predicado booleano \texttt{esSq}$m(x)$ depende \'unicamente de $x \bmod m$, es decir, $f(x) = f(x \bmod m)$. Para todo $L \in \mathbb{N}$, por la propiedad del producto m\'odulo $m$:
+\[
+  (L \cdot L) \bmod m = ((L \bmod m) \cdot (L \bmod m)) \bmod m.
+\]
+Como $r = L \bmod m$ pertenece al conjunto finito $\mathrm{Fin}(m) = \{0, 1, \dots, m - 1\}$, basta verificar en tiempo finito que $f(r \cdot r) = \mathrm{true}$ para todo $r \in \mathrm{Fin}(m)$ (lema \path{sq_mod_sound}). Al cumplirse para los $15$ m\'odulos simult\'aneamente, su conjunci\'on satisface
+\[
+  \forall L \in \mathbb{N}, \qquad \mathrm{pasaQR6M}(L \cdot L) = \mathrm{true}.
+\]
+
+\paragraph{Paso 2.2 (Sonidez de \texttt{allRange}).}
+La funci\'on recursiva $\mathrm{allRange}(a, n, f)$ se define por $\mathrm{allRange}(a, 0, f) = \mathrm{true}$ y $\mathrm{allRange}(a, n + 1, f) = f(a) \land \mathrm{allRange}(a + 1, n, f)$. Por inducci\'on sobre $n$:
+\begin{itemize}
+  \item Caso base $n = 0$: el intervalo $a \le x < a + 0$ es vac\'io, luego la implicaci\'on es vac\'iamente cierta.
+  \item Paso inductivo $n + 1$: si $f(a) = \mathrm{true}$ y $\mathrm{allRange}(a + 1, n, f) = \mathrm{true}$, dado $x$ con $a \le x < a + n + 1$, o bien $x = a$ (con lo que $f(x) = f(a) = \mathrm{true}$), o bien $a + 1 \le x < (a + 1) + n$ (y la hip\'otesis inductiva da $f(x) = \mathrm{true}$).
+\end{itemize}
+En particular, de $\mathrm{f1\_14} : \mathrm{allRange}(140, 10, j \mapsto \mathrm{gLibre6M}(g(j))) = \mathrm{true}$ se sigue que $\mathrm{gLibre6M}(g(j)) = \mathrm{true}$ para todo $j$ con $140 \le j < 150$.
+
+\section{Paso 3: Reducci\'on algebraica m\'odulo $289$ (Motor 3)}
+
+Supongamos $g, K \in \mathbb{N}$ con $17 \nmid g$ y $289 \mid (g^2 - 8K^2)$ en $\mathbb{Z}$, es decir, $g^2 - 8K^2 = 289\,q$ para alg\'un $q \in \mathbb{Z}$. Usando la identidad num\'erica exacta
+\[
+  8 \cdot 61^2 = 8 \cdot 3\,721 = 29\,768 = 103 \cdot 289 + 1,
+\]
+calculamos:
+\begin{align*}
+  8(K - 61g)(K + 61g)
+  &= 8K^2 - (8 \cdot 61^2)g^2\\
+  &= 8K^2 - (103 \cdot 289 + 1)g^2\\
+  &= -(g^2 - 8K^2) - 289(103g^2)\\
+  &= 289\bigl(-(q + 103g^2)\bigr).
+\end{align*}
+Luego $289 \mid 8(K - 61g)(K + 61g)$. Como $1 \cdot 289 + (-36) \cdot 8 = 1$, se tiene $\mathrm{IsCoprime}(289, 8)$ en $\mathbb{Z}$, por lo que
+\[
+  289 \mid (K - 61g)(K + 61g).
+\]
+
+Ahora mostramos que $17$ no puede dividir a ambos factores simult\'aneamente. En efecto, si $17 \mid (K - 61g)$ y $17 \mid (K + 61g)$, entonces $17$ divide a su diferencia:
+\[
+  (K + 61g) - (K - 61g) = 122g = (7 \cdot 17 + 3)g,
+\]
+de donde $17 \mid 3g$. Como $(-1)\cdot 17 + 6 \cdot 3 = 1$, resulta $\mathrm{IsCoprime}(17, 3)$, lo que implicar\'ia $17 \mid g$, contradiciendo $17 \nmid g$.
+
+Al ser $17$ primo en $\mathbb{Z}$ y $289 = 17^2$, uno de los dos factores es coprimo con $17$ (y por tanto con $17^2 = 289$). En consecuencia:
+\[
+  289 \mid (K - 61g) \qquad \lor \qquad 289 \mid (K + 61g).
+\]
+En el primer caso, $K \equiv 61g \pmod{289}$. En el segundo caso, como $228 + 61 = 289$, se tiene $K - 228g = (K + 61g) - 289g \equiv 0 \pmod{289}$, es decir, $K \equiv 228g \pmod{289}$. Esto demuestra \path{reduccion_mod289_raices_61_228}.
+
+\section{Paso 4: Puente diof\'antico completo del bloque $14$ (Motor 4)}
+
+Supongamos por reducci\'on al absurdo que existen $j \in \mathbb{N}$ con $140 \le j < 150$ y enteros $N_*, g, K_1, L_1 \in \mathbb{Z}$ cumpliendo las hip\'otesis de \path{cierre_diofantino_bloque_f1_14}. Sea $g_N = |g|$, $K_N = |K_1|$, $L_N = |L_1|$ y $n = N_*.\mathrm{toNat}$ (con $n = N_* \ge 1$).
+
+\begin{enumerate}
+  \item \textbf{Activaci\'on de \path{gLibre6M}:} por el Paso 2.2 aplicado a \path{f1_14}, se tiene $\mathrm{gLibre6M}(g_N) = \mathrm{true}$. Por el Paso 1, $g_N$ es impar y $g_N \le 86\,461 \le 125\,282$; adem\'as $17 \nmid g$ implica $g_N \bmod 17 \ne 0$. Por tanto, las tres condiciones de escape de \path{gLibre6M} son falsas y se obtienen simult\'aneamente:
+  \[
+    \mathrm{raizLibre6M}(g_N, g_N^2, 61) = \mathrm{true}, \qquad
+    \mathrm{raizLibre6M}(g_N, g_N^2, 228) = \mathrm{true}.
+  \]
+
+  \item \textbf{Identidades en $\mathbb{N}$ y cota exacta de $K_N$:} de $K_1^2 + L_1^2 = 289\,N_*$ y $9K_1^2 + L_1^2 = g^2$ se deduce:
+  \begin{align*}
+    g_N^2 - 8K_N^2 &= 289\,n \implies 289 \mid (g_N^2 - 8K_N^2),\\
+    g_N^2 - 9K_N^2 &= L_N^2 \implies 9K_N^2 \le g_N^2.
+  \end{align*}
+  Como $g_N \le 86\,461$, tenemos $g_N^2 \le 86\,461^2 = 7\,475\,504\,521$. Si fuese $K_N \ge 28\,821$, entonces
+  \begin{align*}
+    9K_N^2 &\ge 9 \cdot 28\,821^2 = 9 \cdot 830\,650\,041 = 7\,475\,850\,369\\
+    &> 7\,475\,504\,521 \ge g_N^2,
+  \end{align*}
+  contradicci\'on. Luego $K_N \le 28\,820$, y su cociente entero $q = \lfloor K_N / 289 \rfloor$ satisface
+  \[
+    q \le \lfloor 28\,820 / 289 \rfloor = 99 < 150.
+  \]
+
+  \item \textbf{Contradicci\'on en \path{parLibre6M}:} por el Paso 3, existe $c \in \{61, 228\}$ tal que $K_N \bmod 289 = (c \cdot g_N) \bmod 289$. Por la divisi\'on euclidiana, $K_N = r_0 + 289q$ con $r_0 = (c \cdot g_N) \bmod 289$ y $q < 150$. Como $\mathrm{raizLibre6M}(g_N, g_N^2, c) = \mathrm{true}$ cubre los tres tramos $[0, 50)$, $[50, 100)$ y $[100, 150)$, el Paso 2.2 entrega
+  \[
+    \mathrm{parLibre6M}(g_N, g_N^2, r_0, q) = \mathrm{true}.
+  \]
+  Al desplegar \path{parLibre6M} en $k = K_N$, todas las ramas de retorno \texttt{true} resultan falsas:
+  \begin{itemize}
+    \item $\neg(g_N^2 < 9K_N^2)$ porque $9K_N^2 \le g_N^2$;
+    \item $\mathrm{pasaQR6M}(g_N^2 - 9K_N^2) = \mathrm{pasaQR6M}(L_N^2) = \mathrm{true}$ por el Paso 2.1;
+    \item $(g_N^2 - 8K_N^2)/289 = n$ cumple $n \ne 0$, $n \le 6\,034\,536$ y $\mathrm{pasaFiltrosN854}(n) = \mathrm{true}$;
+    \item $\mathrm{Nat.gcd}(g_N, n) = 1$ por la hip\'otesis de coprimalidad, luego $(\mathrm{Nat.gcd}(g_N, n) \ne 1) = \mathrm{false}$.
+  \end{itemize}
+  As\'i se obtiene $\mathrm{false} = \mathrm{true}$, contradicci\'on.
+\end{enumerate}
+
+\section{Paso 5: Evidencia aritm\'etica exacta en SymPy}
+
+El script independiente \path{PRUEBAS/verificar_teorema_981_sympy.py} confirm\'o simb\'olica y num\'ericamente:
+\begin{itemize}
+  \item $g(j) = 2j^2 + 2j + 41\,761$ y $g(144 + d) = 289^2 + 2\cdot 289\,d + 2d^2$;
+  \item $g(144) = 83\,521 = 17^4$ descartado por $17 \mid g$;
+  \item sobre los $9$ \'indices activos restantes ($j \in \{140..143, 145..149\}$), de $2\,700$ pares $(c, q)$ evaluados, $958$ tienen $9K^2 > g^2$ y los $1\,742$ pares v\'alidos restantes son eliminados al $100\%$ por \path{pasaQR6M} ($0$ supervivientes, \texttt{TEOREMA\_981\_SYMPY\_OK}).
+\end{itemize}
+
+\section{Paso 6: Correspondencia formal en Lean 4.36.0 y alcance honesto}
+
+El paquete Lake \texttt{Teorema981BloqueF114} fue compilado en serie (\texttt{LEAN\_NUM\_THREADS=1}, \texttt{-j 1}) con \texttt{EXIT\_CODE\_1 = 0}, \texttt{EXIT\_CODE\_2 = 0}, cero errores, cero advertencias, \texttt{0 sorry}, \texttt{0 sorryAx}, sin \texttt{native\_decide} y \texttt{LEAN\_ACTIVOS: 0}:
+
+\begin{itemize}
+  \item \path{Teorema981BloqueF114.lean}: extracto puro \path{CuadradosMagicos3x3.Nivel3.Seccion8_55.CierreAislado6M.f1_14}, verificado con \textbf{0 axiomas} (\texttt{does not depend on any axioms}).
+  \item \path{Teorema981BloqueF114Verificado.lean}: implementaci\'on completa de los Pasos 1--4 y del Teorema Maestro (\path{CuadradosMagicos3x3.Teorema981.teorema_981_maestro}), con auditor\'ia exacta de \texttt{\#print axioms}:
+\end{itemize}
+
+\begin{enumerate}
+  \item \path{f1_14}: \texttt{0} axiomas.
+  \item \path{formula_cerrada_y_simetria_f1_14}: [\path{propext}, \path{Classical.choice}, \path{Quot.sound}].
+  \item \path{pasaQR6M_sq}: [\path{propext}, \path{Classical.choice}, \path{Quot.sound}].
+  \item \path{allRange_sound}: [\path{propext}, \path{Quot.sound}].
+  \item \path{reduccion_mod289_raices_61_228}: [\path{propext}, \path{Classical.choice}, \path{Quot.sound}].
+  \item \path{cierre_diofantino_bloque_f1_14}: [\path{propext}, \path{Classical.choice}, \path{Quot.sound}].
+  \item \path{teorema_981_maestro}: [\path{propext}, \path{Classical.choice}, \path{Quot.sound}].
+\end{enumerate}
+
+\paragraph{Cierre de alcance.}
+Queda demostrada y formalmente certificada en Lean 4.36.0 + Mathlib la totalidad del Teorema \#981 de MILO (\path{f1_14}) y su puente diof\'antico completo para el bloque $140 \le j \le 149$ de la F\'ormula 1 en la franja $1 \le N_* \le 6\,034\,536$ de la Secci\'on 8.55. El cierre global de $N_3$ y el problema $9/9$ estrictamente positivo para $\omega(E) \ge 4$ permanecen fuera del alcance de este teorema individual.
+
+\end{document}
